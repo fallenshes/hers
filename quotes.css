@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050507;
+    color: #e8e5eb;
+    font-family: 'Cormorant Garamond', serif;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 40px 20px;
+}
+
+/* HEADER */
+
+.quotes-header {
+    margin-top: 55px;
+}
+
+.top-text {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #aaa4b2;
+}
+
+.quotes-header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 7vw, 75px);
+    font-weight: 400;
+    margin: 20px 0;
+    color: #f0edf4;
+    text-shadow: 0 0 20px #ffffff25;
+}
+
+.subtitle {
+    font-size: 17px;
+    font-style: italic;
+    color: #aaa4b2;
+}
+
+/* DECORATIONS */
+
+.floating-star,
+.floating-star-two,
+.floating-heart {
+    position: fixed;
+    color: #bdb6ca;
+    opacity: 0.35;
+    pointer-events: none;
+    animation: float 5s infinite ease-in-out;
+}
+
+.floating-star {
+    top: 15%;
+    left: 8%;
+    font-size: 35px;
+}
+
+.floating-star-two {
+    top: 65%;
+    right: 9%;
+    font-size: 30px;
+}
+
+.floating-heart {
+    bottom: 12%;
+    left: 12%;
+    font-size: 35px;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+/* MAIN */
+
+.divider {
+    color: #aaa4b2;
+    margin: 55px 0 25px;
+    letter-spacing: 5px;
+}
+
+main h2 {
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.description {
+    margin-top: 12px;
+    color: #aaa4b2;
+    font-style: italic;
+    font-size: 17px;
+}
+
+/* QUOTE GALLERY */
+
+/* SCRAPBOOK WALL */
+
+.quote-gallery {
+    max-width: 1100px;
+    margin: 100px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 85px 55px;
+    padding: 30px 20px;
+}
+
+/* INDIVIDUAL PHOTO NOTES */
+
+.quote-card {
+    width: 290px;
+    background: #151219;
+    border: 1px solid #77717f66;
+    padding: 16px;
+    position: relative;
+    box-shadow: 0 12px 35px #00000080;
+    transition: 0.5s ease;
+}
+
+/* RANDOM SCRAPBOOK PLACEMENT */
+
+.quote-card:nth-child(1) {
+    transform: rotate(-4deg) translateY(15px);
+}
+
+.quote-card:nth-child(2) {
+    transform: rotate(3deg) translateY(65px);
+}
+
+.quote-card:nth-child(3) {
+    transform: rotate(-2deg) translateY(-5px);
+}
+
+.quote-card:nth-child(4) {
+    transform: rotate(4deg) translateY(35px);
+}
+
+.quote-card:nth-child(5) {
+    transform: rotate(-3deg) translateY(75px);
+}
+
+.quote-card:hover {
+    transform: rotate(0deg) translateY(-12px) scale(1.04);
+    z-index: 5;
+    border-color: #d2cbdc;
+    box-shadow: 0 15px 45px #aaa4b240;
+}
+
+/* PHOTO */
+
+.quote-image {
+    position: relative;
+    height: 290px;
+    overflow: visible;
+    padding: 8px;
+    background: #d4d0d8;
+}
+
+.quote-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* METALLIC CLOTHES CLIP */
+
+.clip {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 19px;
+    height: 43px;
+    display: block;
+    font-size: 0;
+    background: linear-gradient(
+        90deg,
+        #77717d,
+        #f2eff5,
+        #aaa4b2,
+        #e8e5eb
+    );
+    border: 1px solid #d4cfda;
+    border-radius: 4px;
+    box-shadow: 0 3px 8px #00000090;
+    z-index: 5;
+}
+
+.clip::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 3px;
+    width: 11px;
+    height: 2px;
+    background: #77717d;
+}
+
+.clip::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 3px;
+    width: 11px;
+    height: 2px;
+    background: #77717d;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .quote-gallery {
+        gap: 65px 20px;
+        justify-content: center;
+    }
+
+    .quote-card {
+        width: min(290px, 100%);
+    }
+
+}
+
+/* SILVER HANGING STRINGS */
+
+.quote-card::before {
+    content: "";
+    position: absolute;
+    top: -75px;
+    left: 50%;
+    width: 1px;
+    height: 75px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #aaa4b2,
+        #e8e5eb
+    );
+
+    box-shadow: 0 0 5px #ffffff55;
+}
+
+/* CLIP DETAILS */
+
+.clip {
+    background: linear-gradient(
+        90deg,
+        #77717d,
+        #f5f2f7,
+        #aaa4b2,
+        #ffffff
+    );
+
+    border-radius: 3px;
+}
+
+/* SCRAPBOOK DEPTH */
+
+.quote-card {
+    box-shadow:
+        0 12px 30px #00000090,
+        0 0 12px #aaa4b210;
+}
+.back-home {
+    display: inline-block;
+    margin: 30px auto 60px;
+    padding: 12px 30px;
+    color: #e8e5eb;
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+    border: 1px solid #aaa4b2;
+    border-radius: 30px;
+    background: #151219;
+    transition: 0.4s ease;
+}
+
+.back-home:hover {
+    background: #d4d0d8;
+    color: #09070c;
+    box-shadow: 0 0 20px #aaa4b255;
+    transform: translateY(-4px);
+}
+.sparkle-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.sparkle-field span {
+    position: absolute;
+    color: #d8d2e0;
+    font-size: 19px;
+    opacity: 0.5;
+    animation: sparkleFloat 5s ease-in-out infinite alternate;
+}
+
+.sparkle-field span:nth-child(1) { top: 12%; left: 8%; }
+.sparkle-field span:nth-child(2) { top: 28%; left: 90%; animation-delay: 1s; }
+.sparkle-field span:nth-child(3) { top: 48%; left: 5%; animation-delay: 2s; }
+.sparkle-field span:nth-child(4) { top: 65%; left: 94%; animation-delay: 0.5s; }
+.sparkle-field span:nth-child(5) { top: 82%; left: 15%; animation-delay: 1.5s; }
+.sparkle-field span:nth-child(6) { top: 18%; left: 72%; animation-delay: 2.5s; }
+.sparkle-field span:nth-child(7) { top: 90%; left: 78%; animation-delay: 1s; }
+.sparkle-field span:nth-child(8) { top: 55%; left: 55%; animation-delay: 3s; }
+
+@keyframes sparkleFloat {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.2;
+    }
+    to {
+        transform: translateY(-25px) rotate(35deg);
+        opacity: 0.8;
+    }
+}
+.photo-note {
+    font-family: 'Great Vibes', cursive;
+    font-size: 19px;
+    color: #c5bdcd;
+    text-align: center;
+    margin: 12px 0 5px;
+    letter-spacing: 1px;
+    transform: rotate(-2deg);
+    text-shadow: 0 0 8px #c5bdcd55;
+}
