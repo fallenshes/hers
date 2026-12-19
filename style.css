@@ -3,21 +3,21 @@ body {
     text-align: center;
  font-family: "URW Chancery L", "Brush Script MT", cursive;
     overflow-x: hidden;
-    color: #575656;
+    color: #d8d1d1;
 }
 
 /* Main Heading */
 
 h1 {
     color: #f8f6f5;
-    font-size: 35px;
+    font-size: 50px;
     margin-top: 60px;
     animation: heavenlyFloat 4s infinite ease-in-out;
 }
 
 .subtitle {
-    font-size: 18px;
-    letter-spacing: 3px;
+    font-size: 20px;
+    letter-spacing: 5px;
 }
 
 /* 1. Floating Charms */
@@ -42,7 +42,7 @@ h1 {
 .second-gif {
     width: 250px;
     height: auto;
-    position: fixed;
+    position: top;
     top: 30px;
     right: 30px;
     z-index: 10;
@@ -52,13 +52,13 @@ h1 {
 /* 3. Profile Card */
 
 .profile-card {
-    background-color: #dfbeca;
+    background-color: #131011;
     width: 350px;
     margin: 50px auto;
     padding: 30px;
-    border: 2px solid #090809;
+    border: 2px solid #474747;
     border-radius: 25px;
-    box-shadow: 0 5px 25px #8b8989;
+    box-shadow: 0 5px 25px #9b9999;
 }
 
 /* 4. Twinkle Animation */
