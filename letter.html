@@ -1,235 +1,392 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Secret Letters</title>
-    <link rel="stylesheet" href="letter.css">
-</head>
+\<!DOCTYPE html>
 
-<body>
+\<html lang="en">
 
-    <header>
-        <p class="top-text">A COLLECTION OF FEELINGS</p>
-        <h1>Secret Letters</h1>
-        <p class="subtitle">Little words for different souls.</p>
-    </header>
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <div class="divider">─── ♡ ───</div>
+```
+<title>Secret Letters</title>
 
-    <h2>Choose Your Mood</h2>
+<link rel="stylesheet" href="letter.css">
+```
 
-    <div class="letter-container">
+\</head>
 
-        <a href="#sad" class="letter-card">
-            🥀
-            <h3>Sad Letter</h3>
-            <p>For the silent hearts.</p>
-        </a>
+\<body>
 
-        <a href="#diva" class="letter-card">
-            💋
-            <h3>Diva Letter</h3>
-            <p>For the unforgettable ones.</p>
-        </a>
+```
+<!-- FLOATING SPARKLES -->
 
-        <a href="#attitude" class="letter-card">
-            🖤
-            <h3>Attitude Letter</h3>
-            <p>Know your worth.</p>
-        </a>
-
-        <a href="#angel" class="letter-card">
-            🪽
-            <h3>Angel Letter</h3>
-            <p>A little piece of heaven.</p>
-        </a>
-
-        <a href="#happy" class="letter-card">
-            🌷
-            <h3>Happy Letter</h3>
-            <p>For your sunshine days.</p>
-        </a>
-
-        <a href="#midnight" class="letter-card">
-            🌙
-            <h3>Midnight Letter</h3>
-            <p>Thoughts after dark.</p>
-        </a>
-
-    </div>
-
-    <div class="letters">
-
-        <section id="sad">
-    <h2>🥀 A Letter for a Sad Soul</h2>
-
-    <button class="open-letter" onclick="openLetter('sad-letter')">
-        Open Letter ♡
-    </button>
-
-    <div class="letter-content" id="sad-letter">
-       <div class="envelope-wrapper">
-    <div class="envelope-box">
-        <div class="envelope-flap"></div>
-        <div class="envelope-icon">🥀</div>
-    </div>
-        <p>
-            You don't have to be okay every single day.
-            Some days are meant for resting, breathing
-            and letting your heart be quiet.
-        </p>
-
-        <p class="signature">With love, S ♡</p>
-    </div>
-        </section>
-
-       <!-- DIVA LETTER -->
-<section id="diva">
-    <h2>💋 A Letter for a Diva</h2>
-
-    <button class="open-letter" onclick="openLetter('diva-letter')">
-        Open Letter ♡
-    </button>
-
-    <div class="letter-content" id="diva-letter">
-       	<div class="envelope-wrapper">
-    <div class="envelope-box">
-        <div class="envelope-flap"></div>
-        <div class="envelope-icon">💋</div>
-    </div>
-
-        <p>
-            Darling, never dim your light for anyone.
-            You are allowed to take up space, dream big
-            and create a life that feels extraordinary.
-            Remember your worth, always.
-        </p>
-
-        <p class="signature">With love, S ♡</p>
-    </div>
-</section>
-
-
-<!-- ATTITUDE LETTER -->
-<section id="attitude">
-    <h2>🖤 A Letter for the Fearless</h2>
-
-    <button class="open-letter" onclick="openLetter('attitude-letter')">
-        Open Letter ♡
-    </button>
-
-    <div class="letter-content" id="attitude-letter">
-       <div class="envelope-wrapper">
-    <div class="envelope-box">
-        <div class="envelope-flap"></div>
-        <div class="envelope-icon">🖤</div>
-    </div>
+<div class="sparkle-field">
+    <span>✧</span>
+    <span>⋆</span>
+    <span>♡</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>⋆</span>
 </div>
 
-        <p>
-            You don't need everyone's approval.
-            Stay true to yourself, keep your standards
-            high and never apologize for having
-            your own voice.
-        </p>
 
-        <p class="signature">With love, S ♡</p>
-    </div>
-</section>
+<!-- HEADER -->
+
+<header class="letter-header">
+
+    <p class="top-text">A COLLECTION OF FEELINGS</p>
+
+    <h1>Secret Letters</h1>
+
+    <p class="subtitle">
+        Little words for different souls.
+    </p>
+
+</header>
 
 
-<!-- ANGEL LETTER -->
-<section id="angel">
-    <h2>🪽 A Letter for an Angel</h2>
+<div class="divider">─── ♡ ───</div>
 
-    <button class="open-letter" onclick="openLetter('angel-letter')">
-        Open Letter ♡
-    </button>
 
-    <div class="letter-content" id="angel-letter">
-       	<div class="envelope-wrapper">
-    <div class="envelope-box">
-        <div class="envelope-flap"></div>
-        <div class="envelope-icon">🪽</div>
-    </div>
+<!-- MOOD SELECTION -->
+
+<h2 class="mood-title">Choose Your Mood</h2>
+
+<div class="letter-container">
+
+    <a href="#sad" class="letter-card">
+        🥀
+        <h3>Sad Letter</h3>
+        <p>For the silent hearts.</p>
+    </a>
+
+    <a href="#diva" class="letter-card">
+        💋
+        <h3>Diva Letter</h3>
+        <p>For the unforgettable ones.</p>
+    </a>
+
+    <a href="#attitude" class="letter-card">
+        🖤
+        <h3>Attitude Letter</h3>
+        <p>Know your worth.</p>
+    </a>
+
+    <a href="#angel" class="letter-card">
+        🪽
+        <h3>Angel Letter</h3>
+        <p>A little piece of heaven.</p>
+    </a>
+
+    <a href="#happy" class="letter-card">
+        🌷
+        <h3>Happy Letter</h3>
+        <p>For your sunshine days.</p>
+    </a>
+
+    <a href="#midnight" class="letter-card">
+        🌙
+        <h3>Midnight Letter</h3>
+        <p>Thoughts after dark.</p>
+    </a>
+
 </div>
-        <p>
-            May your heart remain gentle,
-            your dreams remain endless
-            and your world remain filled
-            with little wonders.
-            You carry your own kind of magic.
-        </p>
-
-        <p class="signature">With love, S ♡</p>
-    </div>
-</section>
 
 
-<!-- HAPPY LETTER -->
-<section id="happy">
-    <h2>🌷 A Letter for a Happy Heart</h2>
+<!-- LETTER COLLECTION -->
 
-    <button class="open-letter" onclick="openLetter('happy-letter')">
-        Open Letter ♡
-    </button>
-
-    <div class="letter-content" id="happy-letter">
-        <div class="envelope-wrapper">
-    <div class="envelope-box">
-        <div class="envelope-flap"></div>
-        <div class="envelope-icon">🌷</div>
-    </div>
-</div>
-
-        <p>
-            Let yourself enjoy the little things.
-            Laugh a little louder, collect beautiful
-            memories and never stop finding reasons
-            to celebrate life.
-        </p>
-
-        <p class="signature">With love, S ♡</p>
-    </div>
-</section>
+<main class="letters">
 
 
-<!-- MIDNIGHT LETTER -->
-<section id="midnight">
-    <h2>🌙 A Letter for Midnight Souls</h2>
+    <!-- SAD LETTER -->
 
-    <button class="open-letter" onclick="openLetter('midnight-letter')">
-        Open Letter ♡
-    </button>
+    <section id="sad" class="letter-section">
 
-    <div class="letter-content" id="midnight-letter">
-       <div class="envelope-wrapper">
-    <div class="envelope-box">
-        <div class="envelope-flap"></div>
-        <div class="envelope-icon">🌙</div>
-    </div>
-</div>
-        <p>
-            Some thoughts only appear beneath
-            the moonlight. Keep your dreams close,
-            let tomorrow bring new possibilities
-            and remember that every night
-            eventually welcomes the morning.
-        </p>
+        <h2>🥀 A Letter for a Sad Soul</h2>
 
-        <p class="signature">With love, S ♡</p>
-    </div>
-</section>
+        <button class="open-letter" onclick="openLetter('sad-letter', this)">
+            Open Letter ♡
+        </button>
 
-    </div>
+        <div class="letter-content" id="sad-letter">
 
-    <a href="heaven.html" class="back">← Back to Heaven</a>
+            <div class="envelope-wrapper">
+                <div class="envelope-box">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-icon">🥀</div>
+                </div>
+            </div>
 
-    <footer>Written under the moonlight ♡</footer>
+            <div class="letter-paper">
+
+                <p class="paper-heading">Dear beautiful soul,</p>
+
+                <p>
+                    You don't have to be okay every single day.
+                    Some days are meant for resting, breathing
+                    and letting your heart be quiet.
+                </p>
+
+                <p>
+                    Give yourself time. You deserve kindness,
+                    especially from yourself.
+                </p>
+
+                <p class="signature">With love, S ♡</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DIVA LETTER -->
+
+    <section id="diva" class="letter-section">
+
+        <h2>💋 A Letter for a Diva</h2>
+
+        <button class="open-letter" onclick="openLetter('diva-letter', this)">
+            Open Letter ♡
+        </button>
+
+        <div class="letter-content" id="diva-letter">
+
+            <div class="envelope-wrapper">
+                <div class="envelope-box">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-icon">💋</div>
+                </div>
+            </div>
+
+            <div class="letter-paper">
+
+                <p class="paper-heading">Dear darling,</p>
+
+                <p>
+                    Never dim your light for anyone.
+                    You are allowed to take up space, dream big
+                    and create a life that feels extraordinary.
+                </p>
+
+                <p>
+                    Remember your worth, always.
+                </p>
+
+                <p class="signature">With love, S ♡</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ATTITUDE LETTER -->
+
+    <section id="attitude" class="letter-section">
+
+        <h2>🖤 A Letter for the Fearless</h2>
+
+        <button class="open-letter" onclick="openLetter('attitude-letter', this)">
+            Open Letter ♡
+        </button>
+
+        <div class="letter-content" id="attitude-letter">
+
+            <div class="envelope-wrapper">
+                <div class="envelope-box">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-icon">🖤</div>
+                </div>
+            </div>
+
+            <div class="letter-paper">
+
+                <p class="paper-heading">Dear fearless one,</p>
+
+                <p>
+                    You don't need everyone's approval.
+                    Stay true to yourself, keep your standards
+                    high and never apologize for having
+                    your own voice.
+                </p>
+
+                <p>
+                    Your confidence is your own kind of power.
+                </p>
+
+                <p class="signature">With love, S ♡</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ANGEL LETTER -->
+
+    <section id="angel" class="letter-section">
+
+        <h2>🪽 A Letter for an Angel</h2>
+
+        <button class="open-letter" onclick="openLetter('angel-letter', this)">
+            Open Letter ♡
+        </button>
+
+        <div class="letter-content" id="angel-letter">
+
+            <div class="envelope-wrapper">
+                <div class="envelope-box">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-icon">🪽</div>
+                </div>
+            </div>
+
+            <div class="letter-paper">
+
+                <p class="paper-heading">Dear little angel,</p>
+
+                <p>
+                    May your heart remain gentle,
+                    your dreams remain endless
+                    and your world remain filled
+                    with little wonders.
+                </p>
+
+                <p>
+                    You carry your own kind of magic.
+                </p>
+
+                <p class="signature">With love, S ♡</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HAPPY LETTER -->
+
+    <section id="happy" class="letter-section">
+
+        <h2>🌷 A Letter for a Happy Heart</h2>
+
+        <button class="open-letter" onclick="openLetter('happy-letter', this)">
+            Open Letter ♡
+        </button>
+
+        <div class="letter-content" id="happy-letter">
+
+            <div class="envelope-wrapper">
+                <div class="envelope-box">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-icon">🌷</div>
+                </div>
+            </div>
+
+            <div class="letter-paper">
+
+                <p class="paper-heading">Dear sunshine,</p>
+
+                <p>
+                    Let yourself enjoy the little things.
+                    Laugh a little louder, collect beautiful
+                    memories and never stop finding reasons
+                    to celebrate life.
+                </p>
+
+                <p>
+                    Keep making beautiful memories.
+                </p>
+
+                <p class="signature">With love, S ♡</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MIDNIGHT LETTER -->
+
+    <section id="midnight" class="letter-section">
+
+        <h2>🌙 A Letter for Midnight Souls</h2>
+
+        <button class="open-letter" onclick="openLetter('midnight-letter', this)">
+            Open Letter ♡
+        </button>
+
+        <div class="letter-content" id="midnight-letter">
+
+            <div class="envelope-wrapper">
+                <div class="envelope-box">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-icon">🌙</div>
+                </div>
+            </div>
+
+            <div class="letter-paper">
+
+                <p class="paper-heading">Dear midnight soul,</p>
+
+                <p>
+                    Some thoughts only appear beneath
+                    the moonlight. Keep your dreams close,
+                    let tomorrow bring new possibilities
+                    and remember that every night
+                    eventually welcomes the morning.
+                </p>
+
+                <p class="signature">With love, S ♡</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- BACK HOME -->
+
+<a href="index.html" class="back">
+    ♡ Back to My Heaven
+</a>
+
+
+<!-- FOOTER -->
+
+<footer>
+    Written under the moonlight ♡
+</footer>
+
+
+<!-- ENVELOPE SCRIPT -->
+
 <script>
-function openLetter(id) {
-    const letter = document.getElementById(id);
-    letter.classList.toggle('show');
-}
+
+    function openLetter(id, button) {
+
+        const letter = document.getElementById(id);
+
+        const isOpening = !letter.classList.contains('show');
+
+        letter.classList.toggle('show');
+
+        button.innerText = isOpening
+            ? 'Close Letter ♡'
+            : 'Open Letter ♡';
+
+    }
+
 </script>
-</body>
-</html>
+```
+
+\</body>
+
+\</html>
