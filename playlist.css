@@ -1,0 +1,434 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 15%, #30121f 0%, #160b10 40%, #050405 100%);
+    color: #f2edf0;
+    font-family: 'Cormorant Garamond', serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+.playlist-header {
+    padding: 85px 20px 45px;
+}
+
+.top-text {
+    font-size: 12px;
+    letter-spacing: 7px;
+    color: #c5aab5;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 85px;
+    font-weight: 400;
+    color: #f2e8ed;
+    text-shadow: 0 0 25px rgba(180, 80, 115, .45);
+    margin: 20px 0;
+}
+
+.subtitle {
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: 3px;
+    color: #c5b5bd;
+}
+
+.headphone-text {
+    color: #927987;
+    font-size: 15px;
+    font-style: italic;
+    margin-top: 18px;
+}
+
+
+/* MAIN PLAYER */
+
+.music-player {
+    width: 390px;
+    max-width: 90%;
+    margin: 30px auto 100px;
+    padding: 30px;
+    background: linear-gradient(145deg, #241019, #0b070a);
+    border: 1px solid #78263c;
+    border-radius: 10px;
+    box-shadow: 0 0 45px rgba(120, 38, 60, .2);
+}
+
+.album-cover img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    border: 1px solid #8b6473;
+    border-radius: 5px;
+}
+
+.now-playing {
+    color: #c17b94;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 25px;
+}
+
+.song-details h2 {
+    font-size: 32px;
+    font-weight: 400;
+    margin: 10px 0;
+    color: #f2edf0;
+}
+
+.artist {
+    color: #b9a5ae;
+    font-style: italic;
+    font-size: 17px;
+}
+
+
+/* PROGRESS BAR */
+
+.music-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: #c5b5bd;
+    font-size: 13px;
+}
+
+.music-progress input {
+    flex: 1;
+    accent-color: #a34565;
+    cursor: pointer;
+}
+
+
+/* PLAYER BUTTONS */
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.player-controls button {
+    background: none;
+    border: none;
+    color: #e8dce2;
+    font-size: 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.player-controls button:hover {
+    color: #d98da8;
+    transform: scale(1.15);
+}
+
+.player-controls .play-button {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #78263c;
+    color: white;
+    font-size: 22px;
+}
+
+.play-button:hover {
+    background: #a34565;
+    box-shadow: 0 0 25px #78263c;
+}
+
+
+/* VOLUME */
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: #c5b5bd;
+    font-size: 13px;
+}
+
+.volume-control input {
+    width: 125px;
+    accent-color: #a34565;
+    cursor: pointer;
+}
+
+
+/* SONG COLLECTION */
+
+.collection-section {
+    max-width: 1200px;
+    margin: 0 auto 100px;
+    padding: 20px;
+}
+
+.collection-section h2,
+.spotify-section h2 {
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: #eee3e9;
+    margin: 15px 0;
+}
+
+.collection-description,
+.spotify-description {
+    color: #b9a5ae;
+    font-size: 18px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+
+/* SONG GRID */
+
+.song-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 45px;
+}
+
+
+/* SONG CARD */
+
+.song-card {
+    padding: 15px;
+    background: rgba(220, 190, 205, .045);
+    border: 1px solid rgba(180, 120, 145, .25);
+    border-radius: 7px;
+    text-align: left;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.song-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #593040;
+}
+
+.song-card:hover {
+    transform: translateY(-8px);
+    border-color: #b76b88;
+    box-shadow: 0 0 25px rgba(160, 60, 95, .2);
+}
+
+.song-card.active {
+    border-color: #c17b94;
+    box-shadow: 0 0 25px rgba(170, 70, 110, .25);
+}
+
+.card-details {
+    padding: 10px 3px 3px;
+}
+
+.card-details h3 {
+    font-size: 20px;
+    font-weight: 500;
+    color: #eee3e9;
+    margin: 8px 0;
+}
+
+.card-details p {
+    font-size: 15px;
+    color: #ad98a2;
+    font-style: italic;
+    margin: 5px 0 12px;
+}
+
+.select-song {
+    background: transparent;
+    border: 1px solid #78263c;
+    color: #e8cbd6;
+    padding: 7px 17px;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.select-song:hover {
+    background: #2e0a14;
+    color: white;
+}
+
+
+/* SPOTIFY SECTION */
+
+.spotify-section {
+    max-width: 750px;
+    margin: 100px auto;
+    padding: 35px 20px;
+}
+
+.spotify-section iframe {
+    margin-top: 30px;
+    border: 1px solid #593040;
+}
+
+.spotify-link {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 30px;
+    color: #eee3e9;
+    text-decoration: none;
+    border: 1px solid #a34565;
+    letter-spacing: 3px;
+    transition: .4s;
+}
+
+.spotify-link:hover {
+    background: #78263c;
+    box-shadow: 0 0 20px #78263c;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .song-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    h1 {
+        font-size: 60px;
+    }
+
+    .song-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .music-player {
+        padding: 20px;
+    }
+
+    .collection-section h2,
+    .spotify-section h2 {
+        font-size: 32px;
+    }
+
+}
+/* HIDDEN MUSIC PLAYER */
+
+.music-player {
+    display: none;
+}
+
+.music-player.show {
+    display: block;
+    animation: playerAppear .6s ease forwards;
+}
+
+@keyframes playerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Hide Player Until a Song Is Selected */
+
+.music-player {
+    display: none;
+}
+
+.music-player.show {
+    display: block;
+    animation: playerAppear 0.7s ease;
+}
+
+@keyframes playerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* BACK HOME BUTTON */
+
+.back-container {
+    margin: 90px auto 50px;
+}
+
+.back {
+    display: inline-block;
+    padding: 13px 30px;
+    color: #e8e5eb;
+    text-decoration: none;
+    font-size: 17px;
+    letter-spacing: 2px;
+    border: 1px solid #aaa4b2;
+    border-radius: 30px;
+    background: #151219;
+    transition: 0.4s ease;
+}
+
+.back:hover {
+    background: #d4d0d8;
+    color: #09070c;
+    box-shadow: 0 0 20px #aaa4b255;
+    transform: translateY(-4px);
+}
+
+
+/* FOOTER */
+
+footer {
+    color: #817b89;
+    font-style: italic;
+    font-size: 15px;
+    margin: 40px auto 20px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 25px 12px;
+    }
+
+    .gallery {
+        justify-content: center;
+        gap: 65px 20px;
+    }
+
+    .photo-card {
+        width: min(250px, 85vw);
+        height: 310px;
+    }
+
+}

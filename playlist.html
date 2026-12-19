@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Songs From My Soul</title>
+
+    <link rel="stylesheet" href="playlist.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="playlist-header">
+
+        <p class="top-text">A PERSONAL MUSIC DIARY 🎵</p>
+
+        <h1>Songs From My Soul</h1>
+
+        <p class="subtitle">
+            Every melody holds a piece of my heart 🩶
+        </p>
+
+        <p class="headphone-text">
+            Use Headphones for a better listening experience 🎧
+        </p>
+
+    </header>
+
+
+    <main>
+
+        <!-- MUSIC PLAYER -->
+
+        <section class="music-player" id="music-player">
+
+            <div class="album-cover">
+
+                <img
+                    id="main-cover"
+                    src="images/albumcover.jpg"
+                    alt="Album Cover">
+
+            </div>
+
+
+            <div class="song-details">
+
+                <p class="now-playing">NOW PLAYING</p>
+
+                <h2 id="song-title">Heaven</h2>
+
+                <p class="artist" id="song-artist">JENNIE</p>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="music-progress">
+
+                <span id="current-time">0:00</span>
+
+                <input
+                    type="range"
+                    id="progress-bar"
+                    value="0"
+                    min="0"
+                    max="100">
+
+                <span id="duration">0:00</span>
+
+            </div>
+
+
+            <!-- CONTROLS -->
+
+            <div class="player-controls">
+
+                <button id="prev-button">⏮</button>
+
+                <button class="play-button" id="play-button">▶</button>
+
+                <button id="next-button">⏭</button>
+
+            </div>
+
+
+            <!-- VOLUME -->
+
+            <div class="volume-control">
+
+                <span>🔈</span>
+
+                <input
+                    type="range"
+                    id="volume-bar"
+                    min="0"
+                    max="100"
+                    value="70">
+
+                <span>🔊</span>
+
+                <span id="volume-value">70%</span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SONG COLLECTION -->
+
+        <section class="collection-section">
+
+            <p class="top-text">A LITTLE COLLECTION OF ME</p>
+
+            <h2>My Collection🎵</h2>
+
+            <p class="collection-description">
+                Choose a melody that speaks to your heart.
+            </p>
+
+            <div class="song-grid" id="song-grid"></div>
+
+        </section>
+
+
+
+        <!-- SPOTIFY -->
+
+        <section class="spotify-section">
+
+            <p class="top-text">LISTEN ON SPOTIFY</p>
+
+            <h2>My Spotify Playlist</h2>
+
+            <p class="spotify-description">
+                A little collection of melodies from my world.
+            </p>
+
+
+            <iframe
+                style="border-radius:12px"
+                src="https://open.spotify.com/embed/playlist/6k7f9qg0RXkTwW0yWFLVXS?utm_source=generator&theme=0"
+                width="100%"
+                height="352"
+                frameBorder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+            </iframe>
+
+
+            <a
+                href="https://open.spotify.com/playlist/6k7f9qg0RXkTwW0yWFLVXS"
+                target="_blank"
+                class="spotify-link">
+
+                OPEN IN SPOTIFY ↗
+
+            </a>
+
+        </section>
+<!-- BACK HOME -->
+
+    <div class="back-container">
+
+        <a href="heaven.html" class="back">
+            ♡ Back to My Heaven
+        </a>
+    </main>
+
+
+
+    <!-- AUDIO -->
+
+    <audio id="audio-player"></audio>
+
+
+
+    <script>
+
+
+    // =====================================
+    // SONG COLLECTION
+    // =====================================
+
+    const songs = [
+
+        {
+            title: "Aint In LA",
+            artist: "ADELE",
+            file: "ADELE - Aint In LA.mp3",
+            cover: "covers/adela.jpg"
+        },
+
+        {
+            title: "I Wanna Be Yours",
+            artist: "Arctic Monkey",
+            file: "Arctic Monkey - I Wanna Be Yours.mp3",
+            cover: "covers/arcticmonkey.jpg"
+        },
+
+        {
+            title: "CHIHIRO",
+            artist: "Billie Eilish",
+            file: "Billie Eilish - CHIHIRO.mp3",
+            cover: "covers/billieeilish.jpg"
+        },
+
+        {
+            title: "Breakup with ur bf, i'm so bored",
+            artist: "Ariana Grande",
+            file: "Breakup with ur bf; i'm so bored - Ariana Grande.mp3",
+            cover: "covers/arianagrande.jpg"
+        },
+
+        {
+            title: "Señorita",
+            artist: "Camila Cabello & Shawn Mendes",
+            file: "Camila Cabello & Shawn Mendes - Señorita.mp3"
+        },
+
+        {
+            title: "Chains of Love",
+            artist: "Charli XCX",
+            file: "Charli xcx - Chains of Love.mp3",
+            cover: "covers/charlixcx.jpg"
+        },
+
+        {
+            title: "Cinnamon Girl",
+            artist: "Lana Del Rey",
+            file: "Cinnamon girl - Lana Del Rey.mp3",
+            cover: "covers/lanadelrey.jpg"
+        },
+
+        {
+            title: "Drinks or Coffee",
+            artist: "ROSÉ",
+            file: "Drinks or coffee - ROSÉ.mp3",
+            cover: "covers/rosie.jpg"
+        },
+
+        {
+            title: "F.T.S",
+            artist: "JENNIE",
+            file: "F.T.S - JENNIE.mp3",
+            cover: "covers/jennie.jpg"
+        },
+
+        {
+            title: "Heaven",
+            artist: "JENNIE",
+            file: "Heaven - JENNIE.mp3",
+            cover: "covers/jennie.jpg"
+        },
+
+        {
+            title: "In The Name Of Love",
+            artist: "Martin Garrix & Bebe Rexha",
+            file: "In The Name Of Love - Martin Garrix & Bebe Rexha.mp3",
+            cover: "covers/beberexha.jpg"
+        },
+
+        {
+            title: "BbY WOW",
+            artist: "Karol G",
+            file: "Karol G - BbY WOW.mp3",
+            cover: "covers/karol g.jpg"
+        },
+    
+
+        {
+            title: "Less Than a Lover",
+            artist: "JENNIE",
+            file: "Less than a Lover - JENNIE.mp3",
+            cover: "covers/jennie.jpg"
+        },
+
+        {
+            title: "Like Jennie",
+            artist: "JENNIE",
+            file: "Like Jennie - JENNIE.mp3",
+            cover: "covers/jennie.jpg"
+        },
+
+        {
+            title: "Leave With Me",
+            artist: "LISA",
+            file: "LISA - Leave With Me.mp3",
+            cover: "covers/lisa.jpg"
+        },
+
+        {
+            title: "Lock It Down",
+            artist: "JENNIE",
+            file: "Lock it down - JENNIE.mp3",
+            cover: "covers/jennie.jpg"
+        },
+
+        {
+            title: "Love For You",
+            artist: "Loveli Lori",
+            file: "Love for you - Loveli Lori.mp3"
+        }, 
+
+        {
+            title: "Seoul City",
+            artist: "JENNIE",
+            file: "Seoul city - JENNIE.mp3",
+            cover: "covers/jennie.jpg"
+        },
+
+        {
+            title: "Dracula",
+            artist: "Tame Impala (JENNIE Remix)",
+            file: "Tame Impala (JENNIE Remix) - Dracula.mp3",
+            cover: "covers/jennie.jpg"
+        },
+
+        {
+            title: "Housewife",
+            artist: "Tate McRae",
+            file: "Tate McRae - Housewife.mp3",
+            cover: "covers/tate mc.jpg"
+        },
+
+        {
+            title: "One Of The Girls",
+            artist: "The Weeknd, Lily-Rose Depp & JENNIE",
+            file: "The Weeknd, Lily-Rose Depp & JENNIE - One Of The Girls.mp3",
+            cover: "covers/theweeknd.jpg"
+        },
+
+        {
+            title: "Touch",
+            artist: "KATSEYE",
+            file: "Touch - KATSEYE.mp3",
+            cover: "covers/katseye.jpg"
+        },
+
+        {
+            title: "Twin",
+            artist: "JENNIE",
+            file: "Twin - JENNIE.mp3",
+            cover: "covers/jennie.jpg"
+        },
+
+        {
+            title: "Woo x I Was Never There",
+            artist: "Rihanna x The Weeknd",
+            file: "woo x i was never there - rihanna x the weeknd (remix).mp3",
+            cover: "covers/theweeknd.jpg"
+        },
+
+        {
+            title: "Your Love",
+            artist: "JISSO",
+            file: "Your Love - JISSO.mp3",
+            cover: "covers/jisso.jpg"
+        }
+
+    ]; 
+
+
+
+    // =====================================
+    // PLAYER ELEMENTS
+    // =====================================
+
+    const audio = document.getElementById("audio-player");
+
+    const musicPlayer = document.getElementById("music-player");
+
+    const playButton = document.getElementById("play-button");
+
+    const prevButton = document.getElementById("prev-button");
+
+    const nextButton = document.getElementById("next-button");
+
+    const title = document.getElementById("song-title");
+
+    const artist = document.getElementById("song-artist");
+
+    const mainCover = document.getElementById("main-cover");
+
+    const progressBar = document.getElementById("progress-bar");
+
+    const currentTimeText = document.getElementById("current-time");
+
+    const durationText = document.getElementById("duration");
+
+    const volumeBar = document.getElementById("volume-bar");
+
+    const volumeValue = document.getElementById("volume-value");
+
+    const songGrid = document.getElementById("song-grid");
+
+    const defaultCover = "images/albumcover.jpg";
+
+    let currentSong = 9;
+
+
+
+    // =====================================
+    // TIME FORMAT
+    // =====================================
+
+    function formatTime(seconds) {
+
+        if (!Number.isFinite(seconds)) return "0:00";
+
+        const minutes = Math.floor(seconds / 60);
+
+        const secs = Math.floor(seconds % 60);
+
+        return `${minutes}:${secs.toString().padStart(2, "0")}`;
+
+    }
+
+
+
+    // =====================================
+    // CREATE SONG CARDS
+    // =====================================
+
+    function createSongCards() {
+
+        songs.forEach((song, index) => {
+
+            const card = document.createElement("div");
+
+            card.className = "song-card";
+
+            const cover = song.cover || defaultCover;
+
+            card.innerHTML = `
+
+                <img
+                    src="${cover}"
+                    alt="${song.title}">
+
+                <div class="card-details">
+
+                    <h3>${song.title}</h3>
+
+                    <p>${song.artist}</p>
+
+                    <button class="select-song">PLAY ♡</button>
+
+                </div>
+
+            `;
+
+
+            card.addEventListener("click", () => {
+
+                loadSong(index, true, true);
+
+            });
+
+
+            songGrid.appendChild(card);
+
+        });
+
+    }
+
+
+
+    // =====================================
+    // LOAD SONG
+    // =====================================
+
+    function loadSong(index, autoplay = false, reveal = false) {
+
+        currentSong = (index + songs.length) % songs.length;
+
+        const song = songs[currentSong];
+
+        title.textContent = song.title;
+
+        artist.textContent = song.artist;
+
+        mainCover.src = song.cover || defaultCover;
+
+        audio.src = "music/" + encodeURIComponent(song.file);
+
+        audio.load();
+
+        progressBar.value = 0;
+
+        currentTimeText.textContent = "0:00";
+
+        durationText.textContent = "0:00";
+
+        playButton.textContent = "▶";
+
+
+        updateActiveCard();
+
+
+        if (reveal) {
+
+            musicPlayer.classList.add("show");
+
+            setTimeout(() => {
+
+                musicPlayer.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }, 100);
+
+        }
+
+
+        if (autoplay) {
+
+            playAudio();
+
+        }
+
+    }
+
+
+
+    // =====================================
+    // PLAY AUDIO
+    // =====================================
+
+    async function playAudio() {
+
+        try {
+
+            await audio.play();
+
+            playButton.textContent = "Ⅱ";
+
+        } catch (error) {
+
+            alert("Could not play this song. Please check the MP3 filename.");
+
+        }
+
+    }
+
+
+
+    // =====================================
+    // PLAY / PAUSE
+    // =====================================
+
+    playButton.addEventListener("click", () => {
+
+        if (audio.paused) {
+
+            playAudio();
+
+        } else {
+
+            audio.pause();
+
+            playButton.textContent = "▶";
+
+        }
+
+    });
+
+
+
+    // =====================================
+    // NEXT / PREVIOUS
+    // =====================================
+
+    nextButton.addEventListener("click", () => {
+
+        loadSong(currentSong + 1, true);
+
+    });
+
+
+    prevButton.addEventListener("click", () => {
+
+        loadSong(currentSong - 1, true);
+
+    });
+
+
+
+    // =====================================
+    // SONG DURATION
+    // =====================================
+
+    audio.addEventListener("loadedmetadata", () => {
+
+        durationText.textContent = formatTime(audio.duration);
+
+    });
+
+
+
+    // =====================================
+    // PROGRESS UPDATE
+    // =====================================
+
+    audio.addEventListener("timeupdate", () => {
+
+        currentTimeText.textContent = formatTime(audio.currentTime);
+
+        if (audio.duration > 0) {
+
+            progressBar.value =
+                (audio.currentTime / audio.duration) * 100;
+
+        }
+
+    });
+
+
+
+    // =====================================
+    // PROGRESS BAR CONTROL
+    // =====================================
+
+    progressBar.addEventListener("input", () => {
+
+        if (audio.duration > 0) {
+
+            audio.currentTime =
+                (progressBar.value / 100) * audio.duration;
+
+        }
+
+    });
+
+
+
+    // =====================================
+    // VOLUME CONTROL
+    // =====================================
+
+    audio.volume = 0.7;
+
+    volumeBar.addEventListener("input", () => {
+
+        audio.volume = volumeBar.value / 100;
+
+        volumeValue.textContent = volumeBar.value + "%";
+
+    });
+
+
+
+    // =====================================
+    // AUTOMATIC NEXT SONG
+    // =====================================
+
+    audio.addEventListener("ended", () => {
+
+        loadSong(currentSong + 1, true);
+
+    });
+
+
+
+    // =====================================
+    // ACTIVE SONG CARD
+    // =====================================
+
+    function updateActiveCard() {
+
+        const cards = document.querySelectorAll(".song-card");
+
+        cards.forEach((card, index) => {
+
+            card.classList.toggle(
+                "active",
+                index === currentSong
+            );
+
+        });
+
+    }
+
+
+
+    // =====================================
+    // INITIALIZE
+    // =====================================
+
+    createSongCards();
+
+    loadSong(currentSong);
+
+
+    </script>
+
+</body>
+<div> </div>
+</html>
